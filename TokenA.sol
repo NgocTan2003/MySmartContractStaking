@@ -6,8 +6,8 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 contract TokenA is ERC20, Ownable, ReentrancyGuard {
-    uint256 public constant MAX_SUPPLY = 500000000 * 10**18;
-    uint256 public constant MAX_FAUCET_AMOUNT = 3000000 * 10**18;
+    uint256 public constant MAX_SUPPLY = 500000000 * 10 ** 18;
+    uint256 public constant MAX_FAUCET_AMOUNT = 3000000 * 10 ** 18;
     address public _stakingContract;
 
     constructor() ERC20("Token A", "TKA") Ownable(msg.sender) {
@@ -31,11 +31,10 @@ contract TokenA is ERC20, Ownable, ReentrancyGuard {
         // emit Transfer(address(this), msg.sender, amount);
     }
 
-    function transferReward(address to, uint256 amount)
-        external
-        nonReentrant
-        returns (bool)
-    {
+    function transferReward(
+        address to,
+        uint256 amount
+    ) external nonReentrant returns (bool) {
         require(amount > 0, "No reward to withdraw");
         require(
             balanceOf(address(this)) >= amount,
@@ -49,6 +48,7 @@ contract TokenA is ERC20, Ownable, ReentrancyGuard {
         return true;
     }
 
-  function getContractBalance() public view returns (uint256) {
+    function getContractBalance() public view returns (uint256) {
         return balanceOf(address(this));
-    }}
+    }
+}

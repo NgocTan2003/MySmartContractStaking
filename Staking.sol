@@ -37,7 +37,7 @@ contract Staking is Ownable, ReentrancyGuard {
     uint256 public TIME_LOCK = 15 seconds;
     uint256 public APR = 800;
     uint256 public APR_Bonus = 200;
-    uint256 public NFT_PREREQUISITE = 1000000 * 10**18;
+    uint256 public NFT_PREREQUISITE = 1000000 * 10 ** 18;
 
     constructor(address tokenA, address nftB) Ownable(msg.sender) {
         _tokenA = TokenA(tokenA);
@@ -180,7 +180,9 @@ contract Staking is Ownable, ReentrancyGuard {
         }
     }
 
-    function getStakeDetail(address user)
+    function getStakeDetail(
+        address user
+    )
         public
         view
         returns (
@@ -215,7 +217,8 @@ contract Staking is Ownable, ReentrancyGuard {
                 365 days * 1000
             );
             uint256 bonus = Math.mulDiv(
-                stake.amount * (APR + APR_Bonus * stake.nftCount) *
+                stake.amount *
+                    (APR + APR_Bonus * stake.nftCount) *
                     (block.timestamp - stake.nftDepositTime),
                 1,
                 365 days * 1000
@@ -263,12 +266,10 @@ contract Staking is Ownable, ReentrancyGuard {
         return stakes[user].nftCount;
     }
 
-    function getNFTListByOwner(address user)
-        external
-        view
-        returns (uint256[] memory)
-    {
-          uint256 balance = _nftB.balanceOf(user);
+    function getNFTListByOwner(
+        address user
+    ) external view returns (uint256[] memory) {
+        uint256 balance = _nftB.balanceOf(user);
         uint256[] memory ownedNFTs = new uint256[](balance);
         uint256 index = 0;
         uint256 tokenId = 0;
